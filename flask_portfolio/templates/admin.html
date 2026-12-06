@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Studio · {{ data.name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="{{ url_for('index') }}" class="brand-link">
+          <svg class="brand-logo" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 4L56 18V46L32 60L8 46V18L32 4Z" stroke="#D4AF37" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M21 45L32 17L43 45" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M25.5 36.5H38.5" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+          <span>{{ data.name }} · Admin</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Admin sections">
+          {% if is_authenticated %}
+          <a href="#admin-projects">Projects</a>
+          <a href="#admin-certificates">Certificates</a>
+          <a href="#admin-achievements">Achievements</a>
+          <a href="#admin-security">Credentials</a>
+          {% endif %}
+        </nav>
+
+        <div class="admin-top-actions">
+          <a href="{{ url_for('index') }}" class="btn-small">← View Portfolio</a>
+          {% if is_authenticated %}
+          <form method="POST" action="{{ url_for('admin_panel') }}" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <input type="hidden" name="action" value="logout" />
+            <button type="submit" class="btn-small">Sign Out</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-wrap">
+      {% if error_msg %}
+      <div class="admin-alert error" role="alert">{{ error_msg }}</div>
+      {% endif %}
+      {% if success_msg %}
+      <div class="admin-alert success" role="status">{{ success_msg }}</div>
+      {% endif %}
+
+      {% if not is_authenticated %}
+      <section class="glass-gold admin-auth-card">
+        <p class="eyebrow">{% if needs_setup %}First-Run Admin Setup{% else %}Protected Route · /admin{% endif %}</p>
+        <h1 class="admin-title">
+          {% if needs_setup %}Set Your Admin User ID &amp; Password{% else %}Sign in to Portfolio Admin{% endif %}
+        </h1>
+        <p class="muted-copy">
+          {% if needs_setup %}
+          Choose your initial User ID and password (minimum 8 characters) to lock this panel. Once set, passwords are salted and hashed in SQLite.
+          {% else %}
+          Enter your Admin User ID and password to create, update, or delete portfolio entries.
+          {% endif %}
+        </p>
+
+        <form method="POST" action="{{ url_for('admin_panel') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <input type="hidden" name="action" value="{% if needs_setup %}claim{% else %}login{% endif %}" />
+
+          <div class="field">
+            <label for="auth-user-id">Admin User ID</label>
+            <input id="auth-user-id" name="user_id" type="text" required autocomplete="username" placeholder="e.g. adithyan_admin" />
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              required
+              autocomplete="{% if needs_setup %}new-password{% else %}current-password{% endif %}"
+              placeholder="{% if needs_setup %}Minimum 8 characters{% else %}Enter password{% endif %}"
+            />
+          </div>
+
+          {% if needs_setup %}
+          <div class="field">
+            <label for="auth-confirm">Confirm Password</label>
+            <input id="auth-confirm" name="confirm_password" type="password" required autocomplete="new-password" />
+          </div>
+          {% endif %}
+
+          <div class="admin-submit-row">
+            <button type="submit" class="btn-primary">
+              {% if needs_setup %}Claim Admin Access{% else %}Sign In{% endif %}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      {% else %}
+      <!-- 1. PROJECTS CRUD -->
+      <section id="admin-projects" class="admin-section">
+        <div class="admin-section-head">
+          <div>
+            <p class="eyebrow">01. Projects CRUD</p>
+            <h2 class="section-title">{% if edit_project %}Edit Project{% else %}Manage Projects ({{ data.projects | length }}){% endif %}</h2>
+          </div>
+          {% if edit_project %}
+          <a href="{{ url_for('admin_panel') }}#admin-projects" class="btn-small">Cancel Edit</a>
+          {% endif %}
+        </div>
+
+        <div class="admin-grid">
+          <form method="POST" action="{{ url_for('admin_panel') }}" class="glass admin-form-card">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <input type="hidden" name="action" value="{% if edit_project %}update_project{% else %}create_project{% endif %}" />
+            {% if edit_project %}
+            <input type="hidden" name="record_id" value="{{ edit_project.dbId }}" />
+            {% endif %}
+
+            <div class="form-row">
+              <div class="field">
+                <label for="p-title">Title</label>
+                <input id="p-title" name="title" required value="{{ edit_project.title if edit_project else '' }}" />
+              </div>
+              <div class="field">
+                <label for="p-subtitle">Subtitle</label>
+                <input id="p-subtitle" name="subtitle" required value="{{ edit_project.subtitle if edit_project else '' }}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="p-cat">Category</label>
+                <select id="p-cat" name="category">
+                  <option value="ml" {% if edit_project and edit_project.category == 'ml' %}selected{% endif %}>Machine Learning (ml)</option>
+                  <option value="web" {% if edit_project and edit_project.category == 'web' %}selected{% endif %}>Web &amp; AI (web)</option>
+                  <option value="edge" {% if edit_project and edit_project.category == 'edge' %}selected{% endif %}>Edge &amp; Hackathon (edge)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-cat-label">Display Tag</label>
+                <input id="p-cat-label" name="category_label" required value="{{ edit_project.categoryLabel if edit_project else 'Applied ML · Production System' }}" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p-summary">Summary</label>
+              <textarea id="p-summary" name="summary" rows="2" required>{{ edit_project.summary if edit_project else '' }}</textarea>
+            </div>
+            <div class="field">
+              <label for="p-problem">Problem</label>
+              <textarea id="p-problem" name="problem" rows="2" required>{{ edit_project.problem if edit_project else '' }}</textarea>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="p-approach">Approach</label>
+                <textarea id="p-approach" name="approach" rows="2" required>{{ edit_project.approach if edit_project else '' }}</textarea>
+              </div>
+              <div class="field">
+                <label for="p-outcome">Outcome</label>
+                <textarea id="p-outcome" name="outcome" rows="2" required>{{ edit_project.outcome if edit_project else '' }}</textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="p-stack">Tech Stack (comma-separated)</label>
+                <input id="p-stack" name="tech_stack" required value="{{ edit_project.techStack | join(', ') if edit_project else 'Python, Computer Vision, Flask' }}" />
+              </div>
+              <div class="field">
+                <label for="p-github">GitHub URL</label>
+                <input id="p-github" name="github_url" type="url" required value="{{ edit_project.githubUrl if edit_project else 'https://github.com/Adithyan10010' }}" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p-paper">Paper / Live URL (optional)</label>
+              <input id="p-paper" name="paper_url" value="{{ edit_project.paperUrl if edit_project else '' }}" placeholder="https://ieeexplore.ieee.org/..." />
+            </div>
+
+            <div class="admin-submit-row">
+              <button type="submit" class="btn-primary">
+                {% if edit_project %}Save Project Changes{% else %}Add Project{% endif %}
+              </button>
+            </div>
+          </form>
+
+          <div class="glass admin-list-card">
+            <h3>Saved Projects</h3>
+            <div class="admin-items">
+              {% for p in data.projects %}
+              <div class="admin-row">
+                <div>
+                  <strong>{{ p.title }}</strong>
+                  <span>{{ p.categoryLabel }}</span>
+                </div>
+                <div class="admin-row-actions">
+                  <a href="{{ url_for('admin_panel', edit_project=p.dbId) }}#admin-projects" class="btn-small">Edit</a>
+                  <form method="POST" action="{{ url_for('admin_panel') }}" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                    <input type="hidden" name="action" value="delete_project" />
+                    <input type="hidden" name="record_id" value="{{ p.dbId }}" />
+                    <button type="submit" class="btn-small danger">Delete</button>
+                  </form>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CERTIFICATES CRUD -->
+      <section id="admin-certificates" class="admin-section">
+        <div class="admin-section-head">
+          <div>
+            <p class="eyebrow">02. Certificates CRUD</p>
+            <h2 class="section-title">{% if edit_cert %}Edit Certificate{% else %}Manage Certificates ({{ data.certificates | length }}){% endif %}</h2>
+          </div>
+          {% if edit_cert %}
+          <a href="{{ url_for('admin_panel') }}#admin-certificates" class="btn-small">Cancel Edit</a>
+          {% endif %}
+        </div>
+
+        <div class="admin-grid">
+          <form method="POST" action="{{ url_for('admin_panel') }}" class="glass admin-form-card">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <input type="hidden" name="action" value="{% if edit_cert %}update_certificate{% else %}create_certificate{% endif %}" />
+            {% if edit_cert %}
+            <input type="hidden" name="record_id" value="{{ edit_cert.dbId }}" />
+            {% endif %}
+
+            <div class="field">
+              <label for="c-title">Certificate Title</label>
+              <input id="c-title" name="title" required value="{{ edit_cert.title if edit_cert else '' }}" />
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="c-cat">Category</label>
+                <input id="c-cat" name="category" required value="{{ edit_cert.category if edit_cert else 'Certification' }}" />
+              </div>
+              <div class="field">
+                <label for="c-issuer">Issuer</label>
+                <input id="c-issuer" name="issuer" required value="{{ edit_cert.issuer if edit_cert else '' }}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="c-date">Date</label>
+                <input id="c-date" name="date_label" required value="{{ edit_cert.date if edit_cert else '' }}" placeholder="e.g. Nov 2026" />
+              </div>
+              <div class="field">
+                <label for="c-cred">Credential ID (optional)</label>
+                <input id="c-cred" name="credential_id" value="{{ edit_cert.credentialId if edit_cert else '' }}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="c-file">URL or static assets/... path</label>
+                <input id="c-file" name="file_path" required value="{{ edit_cert.file if edit_cert else '' }}" placeholder="https://... or assets/..." />
+              </div>
+              <div class="field">
+                <label for="c-type">Format</label>
+                <select id="c-type" name="file_type">
+                  <option value="pdf" {% if edit_cert and edit_cert.fileType == 'pdf' %}selected{% endif %}>PDF</option>
+                  <option value="image" {% if edit_cert and edit_cert.fileType == 'image' %}selected{% endif %}>Image</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-desc">Description</label>
+              <textarea id="c-desc" name="description" rows="2" required>{{ edit_cert.description if edit_cert else '' }}</textarea>
+            </div>
+
+            <div class="admin-submit-row">
+              <button type="submit" class="btn-primary">
+                {% if edit_cert %}Save Certificate Changes{% else %}Add Certificate{% endif %}
+              </button>
+            </div>
+          </form>
+
+          <div class="glass admin-list-card">
+            <h3>Saved Certificates</h3>
+            <div class="admin-items">
+              {% for c in data.certificates %}
+              <div class="admin-row">
+                <div>
+                  <strong>{{ c.title }}</strong>
+                  <span>{{ c.issuer }} · {{ c.date }}</span>
+                </div>
+                <div class="admin-row-actions">
+                  <a href="{{ url_for('admin_panel', edit_cert=c.dbId) }}#admin-certificates" class="btn-small">Edit</a>
+                  <form method="POST" action="{{ url_for('admin_panel') }}" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                    <input type="hidden" name="action" value="delete_certificate" />
+                    <input type="hidden" name="record_id" value="{{ c.dbId }}" />
+                    <button type="submit" class="btn-small danger">Delete</button>
+                  </form>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ACHIEVEMENTS & PUBLICATIONS CRUD -->
+      <section id="admin-achievements" class="admin-section">
+        <div class="admin-section-head">
+          <div>
+            <p class="eyebrow">03. Achievements &amp; Publications CRUD</p>
+            <h2 class="section-title">{% if edit_ach %}Edit Achievement{% else %}Manage Achievements ({{ data.achievements | length }}){% endif %}</h2>
+          </div>
+          {% if edit_ach %}
+          <a href="{{ url_for('admin_panel') }}#admin-achievements" class="btn-small">Cancel Edit</a>
+          {% endif %}
+        </div>
+
+        <div class="admin-grid">
+          <form method="POST" action="{{ url_for('admin_panel') }}" class="glass admin-form-card">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <input type="hidden" name="action" value="{% if edit_ach %}update_achievement{% else %}create_achievement{% endif %}" />
+            {% if edit_ach %}
+            <input type="hidden" name="record_id" value="{{ edit_ach.dbId }}" />
+            {% endif %}
+
+            <div class="field">
+              <label for="a-title">Title</label>
+              <input id="a-title" name="title" required value="{{ edit_ach.title if edit_ach else '' }}" />
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="a-cat">Category</label>
+                <input id="a-cat" name="category" required value="{{ edit_ach.category if edit_ach else 'Published Research Paper · IEEE Xplore' }}" />
+              </div>
+              <div class="field">
+                <label for="a-issuer">Issuer / Venue</label>
+                <input id="a-issuer" name="issuer" required value="{{ edit_ach.issuer if edit_ach else '' }}" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="a-date">Date / Year</label>
+                <input id="a-date" name="date_label" required value="{{ edit_ach.date if edit_ach else '' }}" />
+              </div>
+              <div class="field">
+                <label for="a-doc">Document ID (optional)</label>
+                <input id="a-doc" name="document_id" value="{{ edit_ach.documentId if edit_ach else '' }}" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="a-link">Publication / Proof URL (optional)</label>
+              <input id="a-link" name="link_url" value="{{ edit_ach.linkUrl if edit_ach else '' }}" placeholder="https://ieeexplore.ieee.org/..." />
+            </div>
+
+            <div class="field">
+              <label for="a-desc">Description</label>
+              <textarea id="a-desc" name="description" rows="2" required>{{ edit_ach.description if edit_ach else '' }}</textarea>
+            </div>
+
+            <label class="admin-check">
+              <input type="checkbox" name="is_publication" value="1" {% if edit_ach and edit_ach.isPublication %}checked{% endif %} />
+              <span>Classify as Research Publication</span>
+            </label>
+
+            <div class="admin-submit-row">
+              <button type="submit" class="btn-primary">
+                {% if edit_ach %}Save Achievement Changes{% else %}Add Achievement{% endif %}
+              </button>
+            </div>
+          </form>
+
+          <div class="glass admin-list-card">
+            <h3>Saved Achievements &amp; Papers</h3>
+            <div class="admin-items">
+              {% for a in data.achievements %}
+              <div class="admin-row">
+                <div>
+                  <strong>{{ a.title }}</strong>
+                  <span>{{ a.issuer }} · {{ a.date }}</span>
+                </div>
+                <div class="admin-row-actions">
+                  <a href="{{ url_for('admin_panel', edit_ach=a.dbId) }}#admin-achievements" class="btn-small">Edit</a>
+                  <form method="POST" action="{{ url_for('admin_panel') }}" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                    <input type="hidden" name="action" value="delete_achievement" />
+                    <input type="hidden" name="record_id" value="{{ a.dbId }}" />
+                    <button type="submit" class="btn-small danger">Delete</button>
+                  </form>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. UPDATE CREDENTIALS -->
+      <section id="admin-security" class="admin-section">
+        <div class="glass admin-form-card">
+          <p class="eyebrow">04. Security</p>
+          <h2 class="section-title">Admin Credentials ({{ admin_user_id }})</h2>
+          {% if env_managed %}
+          <p class="muted-copy">Managed via environment variable FLASK_ADMIN_PASSWORD.</p>
+          {% else %}
+          <form method="POST" action="{{ url_for('admin_panel') }}" class="admin-creds-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <input type="hidden" name="action" value="update_credentials" />
+            <div class="form-row">
+              <div class="field">
+                <label for="u-uid">New User ID</label>
+                <input id="u-uid" name="user_id" required value="{{ admin_user_id }}" />
+              </div>
+              <div class="field">
+                <label for="u-pw">New Password</label>
+                <input id="u-pw" name="password" type="password" required placeholder="Minimum 8 characters" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="u-pw2">Confirm New Password</label>
+              <input id="u-pw2" name="confirm_password" type="password" required />
+            </div>
+            <div class="admin-submit-row">
+              <button type="submit" class="btn-primary">Update Credentials</button>
+            </div>
+          </form>
+          {% endif %}
+        </div>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

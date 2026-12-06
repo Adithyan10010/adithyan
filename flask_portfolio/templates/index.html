@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ data.name }} — AI/ML Developer &amp; Co-founder</title>
+    <meta
+      name="description"
+      content="Personal portfolio of A. Adithyan, CS graduate, AI/ML developer, IEEE Xplore researcher, and co-founder of 12codes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Animated Monogram Intro -->
+    <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+      <svg class="brand-logo intro-logo" viewBox="0 0 64 64" fill="none">
+        <defs>
+          <linearGradient id="gold-grad-intro" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E7C86E" />
+            <stop offset="55%" stop-color="#D4AF37" />
+            <stop offset="100%" stop-color="#9E780E" />
+          </linearGradient>
+        </defs>
+        <path class="draw-hex" pathLength="1" d="M32 4L56 18V46L32 60L8 46V18L32 4Z" stroke="url(#gold-grad-intro)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="draw-a" pathLength="1" d="M21 45L32 17L43 45" stroke="#F5F5F7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="draw-bar" pathLength="1" d="M25.5 36.5H38.5" stroke="url(#gold-grad-intro)" stroke-width="2.6" stroke-linecap="round" />
+        <circle class="draw-dot" cx="32" cy="17" r="2.6" fill="#D4AF37" />
+      </svg>
+      <p class="intro-wordmark">A. Adithyan</p>
+    </div>
+
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- 3-Zone Top Bar Contract -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link">
+          <svg class="brand-logo" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 4L56 18V46L32 60L8 46V18L32 4Z" stroke="#D4AF37" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M21 45L32 17L43 45" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M25.5 36.5H38.5" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+          <span>{{ data.name }}</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Work</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#skills">Skills</a>
+        </nav>
+
+        <a href="#contact" class="header-cta">
+          <span>Let’s Talk</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO -->
+      <section class="hero-section">
+        <canvas id="particle-canvas" class="particle-canvas" aria-hidden="true"></canvas>
+        <div class="container hero-content">
+          <div class="hero-utility fade-up" style="--delay: 50ms">
+            <div class="mono-meta">
+              <span>{{ data.location }}</span>
+              <span aria-hidden="true">·</span>
+              <span>AI / ML Developer &amp; Co-founder</span>
+            </div>
+            <button type="button" id="theme-toggle-hero" class="theme-btn" aria-label="Toggle color theme">
+              <span id="theme-label-hero">Light Mode</span>
+            </button>
+          </div>
+
+          <div class="hero-grid">
+            <div class="hero-main">
+              <div class="name-portrait-lockup fade-up" style="--delay: 140ms">
+                <div class="portrait-blend-wrap" tabindex="0" aria-label="Portrait of A. Adithyan — hover to wave hello">
+                  <div class="portrait-ambient-glow" aria-hidden="true"></div>
+                  <div class="portrait-hello-prompt" role="status">
+                    <span class="hello-dot" aria-hidden="true"></span>
+                    <span>Hello ..</span>
+                  </div>
+                  <div class="portrait-wave-hand" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" width="38" height="38">
+                      <path d="M12 22C13.5 16.5 17 12.5 21.5 10" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                      <path d="M52 24C51 18.5 48 14.5 44 11.5" stroke="#D4AF37" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                      <path d="M23 33V17.5C23 15.6 24.5 14 26.5 14C28.4 14 30 15.6 30 17.5V29M30 29V13.5C30 11.6 31.6 10 33.5 10C35.4 10 37 11.6 37 13.5V29M37 29V16.5C37 14.6 38.6 13 40.5 13C42.4 13 44 14.6 44 16.5V35.5C44 43.5 38.5 50 30.8 50C24.2 50 19.6 45.7 17.2 39.2L14.3 31.8C13.6 30 14.5 28 16.3 27.3C18.1 26.6 20.1 27.5 20.8 29.3L23 35V33Z" fill="rgba(212, 175, 55, 0.2)" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="portrait-card">
+                    <img
+                      src="{{ url_for('static', filename=data.portrait) }}"
+                      alt="Portrait of A. Adithyan"
+                    />
+                    <div class="portrait-bottom-fade" aria-hidden="true"></div>
+                  </div>
+                </div>
+                <div>
+                  <p class="eyebrow">Applied Machine Learning · Executive Engineering</p>
+                  <h1 class="hero-title">{{ data.name }}</h1>
+                  <p class="typing-line">
+                    <span id="typed-role"></span><span class="typing-caret" aria-hidden="true"></span>
+                  </p>
+                </div>
+              </div>
+
+              <p class="hero-lead fade-up" style="--delay: 240ms">
+                CS graduate, IEEE Xplore published researcher, and Co-founder &amp; Technical Head
+                at 12codes. I architect dependable machine learning models, offline edge-AI tools,
+                and full-stack software built for real-world deployment.
+              </p>
+
+              <div class="hero-actions fade-up" style="--delay: 320ms">
+                <a href="#projects" class="btn-primary">Explore Selected Work ↗</a>
+                <a href="{{ url_for('model_cv') }}" class="btn-secondary">Download CV</a>
+                <a href="#contact" class="btn-secondary">Schedule a Conversation</a>
+              </div>
+            </div>
+
+            <aside class="hero-emblem-card tilt-card glass-gold fade-up" style="--delay: 280ms">
+              <div class="emblem-top">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M32 4L56 18V46L32 60L8 46V18L32 4Z" stroke="#D4AF37" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M21 45L32 17L43 45" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M25.5 36.5H38.5" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round" />
+                  <circle cx="32" cy="17" r="2.6" fill="#D4AF37" />
+                </svg>
+                <div class="emblem-title">
+                  <span class="eyebrow">Technical Head</span>
+                  <strong>12codes</strong>
+                </div>
+              </div>
+              <dl class="emblem-specs">
+                <div><dt>Primary Focus</dt><dd>ML, AI Researcher, IoT Enthusiast &amp; Full-Stack</dd></div>
+                <div><dt>Research</dt><dd>1 IEEE Xplore Paper</dd></div>
+                <div><dt>Education</dt><dd class="gold-text tabular">MCA · BCA (8.72 CGPA)</dd></div>
+              </dl>
+            </aside>
+          </div>
+
+          <div class="kpi-strip fade-up" style="--delay: 400ms">
+            {% for m in data.metrics %}
+            <div class="kpi-item">
+              <div class="kpi-value tabular" data-count="{{ m.value }}" data-decimals="{{ m.decimals }}" data-prefix="{{ m.prefix }}" data-suffix="{{ m.suffix }}">0</div>
+              <div class="kpi-label">{{ m.label }}</div>
+              <div class="kpi-context">{{ m.context }}</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT -->
+      <section id="about" class="section-block">
+        <div class="container editorial-grid">
+          <div class="editorial-left reveal">
+            <p class="eyebrow">01. Executive Profile</p>
+            <h2 class="section-title">Bridging research discipline with production software.</h2>
+            <p class="muted-copy">
+              I focus on practical intelligence—building machine learning models that generalize cleanly and shipping software that works reliably in real-world environments.
+            </p>
+          </div>
+
+          <div class="editorial-right reveal">
+            <p class="body-copy">
+              After graduating with a BCA from Amrita School of Computing (Amrita Vishwa Vidyapeetham, Amritapuri) with an <strong>8.72 CGPA</strong>, I began pursuing my Master of Computer Applications (MCA) at LEAD College Autonomous.
+            </p>
+            <p class="body-copy">
+              During my 9-month internship at Amrita’s Center for Wireless Networks &amp; Applications, I engineered machine learning pipelines for disaster impact assessment—research that culminated in a published IEEE Xplore paper. Today, as Co-founder and Technical Head of 12codes, I lead end-to-end delivery of web, mobile, and applied AI solutions.
+            </p>
+
+            <div class="ledger-block">
+              <p class="eyebrow">Academic Credentials</p>
+              <div class="ledger-list">
+                {% for edu in data.education %}
+                <div class="ledger-row">
+                  <span class="ledger-date">{{ edu.period }}</span>
+                  <div>
+                    <h3>{{ edu.degree }}</h3>
+                    <p class="ledger-org">{{ edu.institution }} · {{ edu.location }}</p>
+                    <p class="ledger-detail">{{ edu.detail }}</p>
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EXPERIENCE -->
+      <section id="experience" class="section-block bordered-top">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="eyebrow">02. Experience</p>
+              <h2 class="section-title">9-month ML internship &amp; technical leadership.</h2>
+            </div>
+            <p class="muted-copy">Chronological record of research engineering, cyber security training, and startup leadership.</p>
+          </div>
+
+          <div id="timeline-wrapper" class="timeline-wrapper">
+            <div class="timeline-track" aria-hidden="true"></div>
+            <div id="timeline-progress" class="timeline-progress" aria-hidden="true"></div>
+
+            <div class="timeline-items">
+              {% for exp in data.experience %}
+              <article class="timeline-row reveal">
+                <span class="timeline-dot {% if exp.featured %}featured{% endif %}" aria-hidden="true"></span>
+                <div class="timeline-grid">
+                  <div>
+                    <span class="eyebrow">{{ exp.period }}</span>
+                    <p class="timeline-loc">{{ exp.location }}</p>
+                  </div>
+                  <div>
+                    <h3>{{ exp.role }}</h3>
+                    <p class="timeline-org">{{ exp.organization }}</p>
+                    <p class="body-copy">{{ exp.description }}</p>
+                    {% if exp.highlight %}
+                    <p class="timeline-highlight">Key Outcome · {{ exp.highlight }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECTS -->
+      <section id="projects" class="section-block bordered-top">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="eyebrow">03. Selected Work</p>
+              <h2 class="section-title">Production systems &amp; applied ML case studies.</h2>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter projects">
+              <button type="button" class="filter-btn active" data-project-filter="all">All Projects</button>
+              <button type="button" class="filter-btn" data-project-filter="ml">Machine Learning</button>
+              <button type="button" class="filter-btn" data-project-filter="web">Web &amp; AI</button>
+              <button type="button" class="filter-btn" data-project-filter="edge">Edge &amp; Hackathon</button>
+            </div>
+          </div>
+
+          <div id="active-tech-bar" class="active-tech-bar" hidden>
+            <div class="active-tech-meta">
+              <span class="eyebrow">Tech Filter:</span>
+              <span id="active-tech-label" class="tech-pill active"></span>
+            </div>
+            <button type="button" id="clear-tech-filter" class="tech-clear-btn">Clear ×</button>
+          </div>
+
+          <div class="projects-grid">
+            {% for p in data.projects %}
+            <article
+              class="project-card tilt-card {% if loop.first %}glass-gold{% else %}glass{% endif %} reveal"
+              data-category="{{ p.category }}"
+              data-project-json="{{ p | tojson }}"
+              tabindex="0"
+              role="button"
+              aria-label="Inspect {{ p.title }} case study"
+            >
+              <div>
+                <div class="project-schematic">
+                  <div class="meta-spread-row">
+                    <span class="eyebrow">{{ p.categoryLabel }}</span>
+                    <span class="reading-time-meta" aria-label="{{ p.readingAriaLabel }}" title="{{ p.wordCount }} words">{{ p.readingTime }}</span>
+                  </div>
+                  <div class="schematic-box">
+                    {% if p.id == "marketing-campaign-responder" %}
+                    <div class="stat-pill-row">
+                      <span>3,000+ Dataset</span>
+                      <span>65% Accuracy</span>
+                      <span>Minimal Overfitting</span>
+                    </div>
+                    {% elif p.id == "swasthscribe" %}
+                    <div class="stat-pill-row">
+                      <span>TCS AI Hackathon</span>
+                      <span>Offline PHC</span>
+                      <span>On-Device ML</span>
+                    </div>
+                    {% elif p.id == "noteflow" %}
+                    <div class="stat-pill-row">
+                      <span>Whisper</span>
+                      <span>EasyOCR</span>
+                      <span>ReportLab PDF</span>
+                    </div>
+                    {% elif p.id == "plant-leaf-disease" %}
+                    <div class="stat-pill-row">
+                      <span>Kaggle Vegetable</span>
+                      <span>85% Accuracy</span>
+                      <span>EN &amp; Regional</span>
+                    </div>
+                    {% else %}
+                    <div class="stat-pill-row">
+                      <span>SVM Classifier</span>
+                      <span>70–80% Acc</span>
+                      <span>IEEE GTC 2025</span>
+                    </div>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <h3 class="card-title">{{ p.title }}</h3>
+                <p class="card-subtitle">{{ p.subtitle }}</p>
+                <p class="body-copy">{{ p.summary }}</p>
+              </div>
+
+              <div class="card-footer">
+                <div class="tech-pills" role="group" aria-label="Technologies used in {{ p.title }}">
+                  {% for tech in p.techStack %}
+                  <button
+                    type="button"
+                    class="tech-pill stop-prop"
+                    data-tech-filter="{{ tech }}"
+                    aria-pressed="false"
+                    title="Filter projects by {{ tech }}"
+                  >{{ tech }}</button>
+                  {% endfor %}
+                </div>
+                <div class="card-links">
+                  {% if p.githubUrl %}
+                  <span class="gh-link-group">
+                    <a href="{{ p.githubUrl }}" target="_blank" rel="noopener noreferrer" class="stop-prop">GitHub ↗</a>
+                    <span class="gh-action-slot" data-github-url="{{ p.githubUrl }}"></span>
+                  </span>
+                  {% endif %}
+                  {% if p.paperUrl %}
+                  <a href="{{ p.paperUrl }}" target="_blank" rel="noopener noreferrer" class="stop-prop">IEEE Paper ↗</a>
+                  {% endif %}
+                  <span class="inspect-label">Case Study →</span>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ACHIEVEMENTS & RESEARCH -->
+      <section id="achievements" class="section-block bordered-top">
+        <div class="container">
+          <div class="reveal">
+            <p class="eyebrow">04. Achievements &amp; Research</p>
+            <h2 class="section-title">Peer-reviewed ML publication &amp; competitive merit.</h2>
+          </div>
+
+          <div class="research-grid">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              {% for pub in data.publications %}
+              <article class="tilt-card glass-gold research-main reveal">
+                <div>
+                  <div class="meta-spread-row">
+                    <p class="eyebrow">{{ pub.category }}</p>
+                    <span class="reading-time-meta" aria-label="{{ pub.readingAriaLabel }}" title="{{ pub.wordCount }} words">{{ pub.readingTime }}</span>
+                  </div>
+                  <h3 class="research-title">{{ pub.title }}</h3>
+                  <p class="body-copy">{{ pub.description }}</p>
+                </div>
+                <div class="research-footer">
+                  <span class="mono-meta">{% if pub.documentId %}{{ pub.documentId }} · {% endif %}{{ pub.issuer }} · {{ pub.date }}</span>
+                  {% if pub.linkUrl %}
+                  <a href="{{ pub.linkUrl }}" target="_blank" rel="noopener noreferrer" class="gold-link">Read Publication ↗</a>
+                  {% endif %}
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+
+            <aside class="tilt-card glass research-side reveal">
+              <p class="eyebrow">Recognition &amp; Credentials</p>
+              <div class="credential-list">
+                {% for rec in data.recognitions %}
+                <div>
+                  <h4>{{ rec.title }}</h4>
+                  <p>{{ rec.description or (rec.issuer ~ ' · ' ~ rec.date) }}</p>
+                </div>
+                {% endfor %}
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CERTIFICATES -->
+      <section id="certificates" class="section-block bordered-top">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="eyebrow">05. Verified Credentials</p>
+              <h2 class="section-title">Certificates &amp; specialized training.</h2>
+            </div>
+            <p class="muted-copy">Formal internship, hackathon merit, computer vision, and cyber security certifications. Click any credential to inspect the full document.</p>
+          </div>
+
+          <div class="certificates-grid">
+            {% for cert in data.certificates %}
+            {% set cert_href = cert.file if cert.file.startswith('http://') or cert.file.startswith('https://') or cert.file.startswith('/') else url_for('static', filename=cert.file) %}
+            <article
+              class="cert-card tilt-card {% if loop.index0 < 2 %}glass-gold{% else %}glass{% endif %} reveal"
+              data-cert-json="{{ cert | tojson }}"
+              data-cert-url="{{ cert_href }}"
+              tabindex="0"
+              role="button"
+              aria-label="Inspect {{ cert.title }}"
+            >
+              <div>
+                <div class="cert-preview">
+                  {% if cert.fileType == "image" %}
+                  <img src="{{ cert_href }}" alt="{{ cert.title }}" loading="lazy" />
+                  {% else %}
+                  <div class="pdf-preview-box">
+                    <span class="eyebrow">PDF Credential · Verified</span>
+                    <strong>{{ cert.issuer }}</strong>
+                    <span class="mono-meta">{{ cert.date }} · Preview PDF ↗</span>
+                  </div>
+                  {% endif %}
+                </div>
+
+                <p class="eyebrow cert-cat">{{ cert.category }} · {{ cert.date }}</p>
+                <h3 class="cert-title">{{ cert.title }}</h3>
+                <p class="cert-issuer">{{ cert.issuer }}</p>
+                <p class="cert-desc">{{ cert.description }}</p>
+              </div>
+
+              <div class="cert-footer">
+                <span class="gold-link">Inspect Certificate</span>
+                <a href="{{ cert_href }}" target="_blank" rel="noopener noreferrer" class="stop-prop">Open ↗</a>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SKILLS (Grouped Heads -> Click to Load Skills with Icons) -->
+      <section id="skills" class="section-block bordered-top">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="eyebrow">06. Technical Capabilities</p>
+              <h2 class="section-title">Core stack across ML, Web &amp; Mobile.</h2>
+              <p class="muted-copy">Select any capability heading below to load its specialized skills.</p>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter skill groups">
+              <button type="button" class="filter-btn active" data-skill-filter="heads">Skill Categories</button>
+              <button type="button" class="filter-btn" data-skill-filter="ml">ML Skills</button>
+              <button type="button" class="filter-btn" data-skill-filter="web">Web Skills</button>
+              <button type="button" class="filter-btn" data-skill-filter="mobile">Mobile &amp; IoT</button>
+              <button type="button" class="filter-btn" data-skill-filter="all">All Expanded</button>
+            </div>
+          </div>
+
+          <div class="skills-grid">
+            {% for group in data.skills %}
+            <button
+              type="button"
+              class="glass skill-head-card reveal"
+              data-skill-head="{{ group.id }}"
+              aria-expanded="false"
+            >
+              <div>
+                <div class="skill-head-top">
+                  <span class="skill-icon-box" aria-hidden="true">
+                    {% if group.icon == "brain" %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+                    {% elif group.icon == "globe" %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    {% else %}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                    {% endif %}
+                  </span>
+                  <span class="eyebrow">{{ group.items | length }} Skills</span>
+                </div>
+                <p class="eyebrow">{{ group.eyebrow }}</p>
+                <h3>{{ group.label }}</h3>
+                <p class="muted-copy">{{ group.description }}</p>
+              </div>
+              <div class="skill-head-footer">
+                <span class="gold-link">View {{ group.label }}</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </button>
+            {% endfor %}
+          </div>
+
+          <div id="loaded-skills-container" class="loaded-skills-wrap" hidden>
+            {% for group in data.skills %}
+            <div class="loaded-skill-group" data-skill-panel="{{ group.id }}" hidden>
+              <div class="loaded-group-header">
+                <h3>{{ group.label }}</h3>
+                <span class="eyebrow">{{ group.items | length }} Core Capabilities</span>
+              </div>
+              <div class="skills-grid">
+                {% for item in group.items %}
+                <article class="glass skill-item-tile">
+                  <span class="skill-icon-box small" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  </span>
+                  <div>
+                    <strong>{{ item.name }}</strong>
+                    <span>{{ item.focus }}</span>
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. STARTUP: 12codes -->
+      <section id="startup" class="section-block bordered-top">
+        <div class="container">
+          <div class="tilt-card glass-gold startup-card reveal">
+            <div>
+              <p class="eyebrow">07. Startup Venture</p>
+              <h2 class="startup-title">12codes</h2>
+              <p class="startup-role">Co-founder &amp; Technical Head</p>
+              <p class="body-copy">
+                12codes is a software solutions studio I co-founded with friends. As Technical Head, I oversee system architecture and engineering execution—delivering custom websites, web applications, mobile apps, and applied student projects.
+              </p>
+              <a href="https://twelvecodes.in/" target="_blank" rel="noopener noreferrer" class="btn-primary">Visit 12codes ↗</a>
+            </div>
+            <dl class="startup-pillars">
+              <div><dt>Leadership Role</dt><dd>Co-founder &amp; Technical Head</dd></div>
+              <div><dt>Product Delivery</dt><dd>Websites · Web Applications · Android Apps</dd></div>
+              <div><dt>Technical Mentorship</dt><dd>Engineering Builds &amp; Projects for Students</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CONTACT -->
+      <section id="contact" class="section-block bordered-top">
+        <div class="container">
+          <div class="reveal">
+            <p class="eyebrow">08. Contact</p>
+            <h2 class="section-title">Let’s build something impactful.</h2>
+          </div>
+
+          <div class="contact-grid">
+            <div class="tilt-card glass contact-info reveal">
+              <div>
+                <h3>Direct Channels</h3>
+                <p class="muted-copy">Available for ML engineering roles, research collaboration, and product builds through 12codes.</p>
+                <div class="email-box">
+                  <span class="eyebrow">Email</span>
+                  <a href="mailto:{{ data.email }}">{{ data.email }}</a>
+                  <button type="button" id="copy-email-btn" class="btn-small">Copy email</button>
+                </div>
+              </div>
+              <div class="social-grid">
+                {% for s in data.social_links %}
+                <a href="{{ s.href }}" target="_blank" rel="noopener noreferrer" class="social-link">{{ s.label }} ↗</a>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="tilt-card glass contact-form-card reveal">
+              <form id="contact-form" novalidate>
+                <h3>Send an Inquiry</h3>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="c-name">Name</label>
+                    <input id="c-name" name="name" type="text" required placeholder="Your name" />
+                  </div>
+                  <div class="field">
+                    <label for="c-email">Email</label>
+                    <input id="c-email" name="email" type="email" required placeholder="you@example.com" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="c-subject">Topic</label>
+                  <select id="c-subject" name="subject">
+                    <option value="AI / ML Collaboration">AI / ML Collaboration</option>
+                    <option value="12codes Software Project">12codes Software Project</option>
+                    <option value="Research Inquiry">Research Inquiry</option>
+                    <option value="General Conversation">General Conversation</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-message">Message</label>
+                  <textarea id="c-message" name="message" rows="4" required placeholder="Share your project scope, role, or research inquiry..."></textarea>
+                </div>
+                <p id="form-feedback" class="form-feedback" role="status"></p>
+                <button type="submit" class="btn-primary">Send Inquiry</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {{ year }} {{ data.name }} · {{ data.location }}</span>
+        <div class="footer-links">
+          <a href="#projects">Work</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#startup">12codes</a>
+          <a href="{{ url_for('model_cv') }}">Download CV</a>
+          <a href="{{ url_for('admin_panel') }}">Admin</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" id="theme-toggle-fab" class="theme-fab" aria-label="Toggle color theme">◐</button>
+
+    <!-- Project / Certificate Modal -->
+    <div id="detail-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+      <div class="modal-panel glass-gold">
+        <button type="button" id="modal-close" class="modal-close" aria-label="Close modal">✕</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
